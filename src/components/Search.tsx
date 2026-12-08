@@ -49,13 +49,13 @@ export default function Search({ index }: { index: SearchItem[] }) {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="flex items-center gap-2 w-full min-w-0 max-w-md text-sm text-muted bg-bg border border-line rounded-xl px-3 py-2 hover:border-accent/60"
+        className="flex items-center gap-2 w-full min-w-0 max-w-md text-sm text-muted bg-white/95 dark:bg-card border border-white/40 dark:border-line rounded-xl px-3 py-2 hover:border-gold transition cursor-pointer"
       >
         <SearchIcon size={16} className="shrink-0" />
         <span className="flex-1 min-w-0 text-left truncate">ค้นหาบริการ เอกสาร หรือคำถาม... (Ctrl+K)</span>
       </button>
       {open && (
-        <div className="fixed inset-0 z-50 bg-black/40 flex items-start justify-center pt-[12vh] px-4" onClick={() => setOpen(false)}>
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-start justify-center pt-[12vh] px-4 text-fg" onClick={() => setOpen(false)}>
           <div className="w-full max-w-xl bg-card border border-line rounded-2xl shadow-2xl overflow-hidden" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center gap-2 px-4 border-b border-line">
               <SearchIcon size={18} className="text-muted" />

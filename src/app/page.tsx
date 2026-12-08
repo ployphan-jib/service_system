@@ -12,7 +12,7 @@ export default function Home() {
     <div className="max-w-5xl mx-auto">
       {/* Hero */}
       <section className="mb-8">
-        <span className="inline-flex items-center gap-1.5 text-xs text-accent bg-accent-soft/50 rounded-full px-3 py-1">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gold-fg bg-gold-soft border border-gold/40 rounded-full px-3 py-1">
           <FileText size={13} /> คู่มือบริการ · ปรับปรุงล่าสุด {SITE.updated}
         </span>
         <h1 className="text-3xl sm:text-4xl font-bold mt-4 leading-tight">{SITE.name}</h1>
@@ -25,10 +25,10 @@ export default function Home() {
               <Link
                 key={meta.slug}
                 href={`/service/${meta.slug}/`}
-                className="inline-flex items-center gap-1.5 text-sm font-medium px-3.5 py-1.5 rounded-xl border border-line bg-card hover:border-accent hover:text-accent transition"
+                className="inline-flex items-center gap-1.5 text-sm font-medium px-3.5 py-1.5 rounded-xl border border-gold/60 bg-gold-soft/50 text-fg hover:bg-gold-soft hover:border-gold transition"
               >
                 {meta.title}
-                <ArrowRight size={14} className="text-muted" />
+                <ArrowRight size={14} className="text-gold-fg" />
               </Link>
             ))}
           </div>
@@ -82,7 +82,7 @@ export default function Home() {
 
 function Stat({ icon, big, small }: { icon: React.ReactNode; big: string; small: string }) {
   return (
-    <div className="border border-line rounded-2xl bg-card p-4">
+    <div className="border border-line border-t-3 border-t-gold rounded-2xl bg-card p-4 shadow-xs">
       <div className="text-accent mb-1.5">{icon}</div>
       <div className="font-bold">{big}</div>
       <div className="text-xs text-muted truncate">{small}</div>

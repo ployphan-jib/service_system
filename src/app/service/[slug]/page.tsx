@@ -34,7 +34,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <Breadcrumb items={[{ label: meta.category }, { label: meta.title }]} />
 
       <header className="mb-6">
-        <span className="inline-flex items-center gap-1.5 text-xs text-accent bg-accent-soft/50 rounded-full px-3 py-1">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gold-fg bg-gold-soft border border-gold/40 rounded-full px-3 py-1">
           <FolderOpen size={13} /> {meta.category}
         </span>
         <h1 className="text-3xl font-bold mt-3">{meta.title}</h1>

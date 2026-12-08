@@ -13,7 +13,7 @@ export default function FaqPage() {
     <article className="max-w-4xl mx-auto">
       <Breadcrumb items={[{ label: "คำถามพบบ่อย" }]} />
       <header className="mb-6">
-        <span className="inline-flex items-center gap-1.5 text-xs text-accent bg-accent-soft/50 rounded-full px-3 py-1">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gold-fg bg-gold-soft border border-gold/40 rounded-full px-3 py-1">
           <HelpCircle size={13} /> FAQ
         </span>
         <h1 className="text-3xl font-bold mt-3">คำถามพบบ่อย</h1>

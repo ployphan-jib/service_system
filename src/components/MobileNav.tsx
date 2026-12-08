@@ -11,11 +11,11 @@ export default function MobileNav({ services }: { services: ServiceMeta[] }) {
 
   return (
     <>
-      <button onClick={() => setOpen(true)} aria-label="เปิดเมนู" className="lg:hidden w-9 h-9 grid place-items-center rounded-lg border border-line">
+      <button onClick={() => setOpen(true)} aria-label="เปิดเมนู" className="lg:hidden w-9 h-9 grid place-items-center rounded-lg border border-white/30 text-white hover:bg-white/15">
         <Menu size={18} />
       </button>
       {open && (
-        <div className="fixed inset-0 z-50 bg-black/40 lg:hidden" onClick={() => setOpen(false)}>
+        <div className="fixed inset-0 z-50 bg-black/40 lg:hidden text-fg" onClick={() => setOpen(false)}>
           <div className="absolute left-0 top-0 bottom-0 w-80 max-w-[85vw] bg-card border-r border-line p-4 overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="flex justify-end mb-2">
               <button onClick={() => setOpen(false)} aria-label="ปิดเมนู" className="w-9 h-9 grid place-items-center rounded-lg border border-line">

@@ -3,25 +3,31 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f8fafc;
+  --bg: #f0f7ff;
   --bg-card: #ffffff;
-  --fg: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --accent: #2563eb;
-  --accent-soft: #dbeafe;
-  --code-bg: #0f172a;
+  --fg: #0c2340;
+  --muted: #476485;
+  --border: #cde2f8;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --gold: #eab308;
+  --gold-soft: #fef9c3;
+  --gold-fg: #854d0e;
+  --code-bg: #0c2340;
 }
 
 .dark {
-  --bg: #0b1220;
-  --bg-card: #111a2e;
-  --fg: #e2e8f0;
-  --muted: #94a3b8;
-  --border: #1e293b;
-  --accent: #60a5fa;
-  --accent-soft: #1e3a8a;
-  --code-bg: #060b16;
+  --bg: #081829;
+  --bg-card: #0f243d;
+  --fg: #f0f7ff;
+  --muted: #93b4d4;
+  --border: #1d3a5c;
+  --accent: #38bdf8;
+  --accent-soft: #0c4a6e;
+  --gold: #facc15;
+  --gold-soft: #422006;
+  --gold-fg: #fde047;
+  --code-bg: #050f1c;
 }
 
 @theme inline {
@@ -32,6 +38,9 @@
   --color-line: var(--border);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-fg: var(--gold-fg);
   --font-sans: var(--font-sarabun), "Segoe UI", Tahoma, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, Consolas, monospace;
 }
@@ -125,11 +134,12 @@ body {
   vertical-align: top;
 }
 .prose th {
-  background: color-mix(in srgb, var(--accent-soft) 40%, transparent);
+  background: color-mix(in srgb, var(--accent-soft) 70%, var(--bg-card));
+  border-bottom: 2px solid var(--gold);
   font-weight: 700;
 }
 .prose blockquote {
-  border-left: 4px solid var(--accent);
+  border-left: 4px solid var(--gold);
   padding: 0.25rem 1rem;
   color: var(--muted);
 }

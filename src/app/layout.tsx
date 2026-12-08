@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Sidebar services={services} />
           <main className="flex-1 min-w-0 px-4 sm:px-8 py-8">{children}</main>
         </div>
-        <footer className="border-t border-line text-center text-sm text-muted py-6 px-4">
+        <footer className="bg-card border-t-2 border-gold/70 text-center text-sm text-muted py-6 px-4">
           {SITE.name} · {SITE.org} · ปรับปรุงล่าสุด {SITE.updated}
         </footer>
       </body>

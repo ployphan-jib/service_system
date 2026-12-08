@@ -24,7 +24,7 @@ export default function SidebarNav({ services, onNavigate }: { services: Service
             <Link
               href={href}
               onClick={onNavigate}
-              className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-accent-soft/40 ${isActive(href) ? "bg-accent-soft/60 text-accent font-semibold" : ""}`}
+              className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-accent-soft/60 ${isActive(href) ? "bg-accent-soft text-accent font-semibold border-l-3 border-gold" : ""}`}
             >
               <Icon size={15} /> {label}
             </Link>
@@ -44,7 +44,7 @@ export default function SidebarNav({ services, onNavigate }: { services: Service
                   <Link
                     href={`/service/${s.slug}/`}
                     onClick={onNavigate}
-                    className={`block px-2.5 py-1.5 rounded-lg hover:bg-accent-soft/40 leading-snug ${isActive(`/service/${s.slug}`) ? "bg-accent-soft/60 text-accent font-semibold" : ""}`}
+                    className={`block px-2.5 py-1.5 rounded-lg hover:bg-accent-soft/60 leading-snug ${isActive(`/service/${s.slug}`) ? "bg-accent-soft text-accent font-semibold border-l-3 border-gold" : ""}`}
                   >
                     {s.title}
                   </Link>
