@@ -4,6 +4,7 @@ import { SITE, getAllServices, getFaq, getHeadings } from "@/lib/content";
 
 export default function Home() {
   const services = getAllServices();
+  const topServices = services.slice(0, 3);
   const categories = [...new Set(services.map((s) => s.meta.category))];
   const faqCount = getHeadings(getFaq(), 2).length + services.reduce((n, s) => n + getHeadings(s.body, 3).length, 0);
 
@@ -17,6 +18,21 @@ export default function Home() {
         <h1 className="text-3xl sm:text-4xl font-bold mt-4 leading-tight">{SITE.name}</h1>
         <p className="text-lg text-muted mt-1">{SITE.org}</p>
         <p className="mt-4 leading-relaxed">{SITE.description}</p>
+        {topServices.length > 0 && (
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <span className="text-sm font-semibold text-muted mr-1">บริการที่ใช้บ่อย:</span>
+            {topServices.map(({ meta }) => (
+              <Link
+                key={meta.slug}
+                href={`/service/${meta.slug}/`}
+                className="inline-flex items-center gap-1.5 text-sm font-medium px-3.5 py-1.5 rounded-xl border border-line bg-card hover:border-accent hover:text-accent transition"
+              >
+                {meta.title}
+                <ArrowRight size={14} className="text-muted" />
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Stats */}

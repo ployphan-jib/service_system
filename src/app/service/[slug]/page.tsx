@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Clock, FolderOpen, Phone } from "lucide-react";
 import { getAllServices, getService, getServiceSlugs } from "@/lib/content";
 import Markdown from "@/components/Markdown";
 import Breadcrumb from "@/components/Breadcrumb";
+import PrintButton from "@/components/PrintButton";
 
 export const dynamicParams = false;
 
@@ -37,7 +38,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <FolderOpen size={13} /> {meta.category}
         </span>
         <h1 className="text-3xl font-bold mt-3">{meta.title}</h1>
-        <p className="mt-2">{meta.summary}</p>
+        <PrintButton />
+        <p className="mt-3">{meta.summary}</p>
         <div className="grid sm:grid-cols-2 gap-3 mt-4 text-sm">
           <div className="border border-line rounded-xl bg-card px-4 py-3 flex items-center gap-2.5">
             <Clock size={17} className="text-accent shrink-0" />
