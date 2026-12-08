@@ -19,6 +19,16 @@ export default function ContactPage() {
       <p className="text-muted mt-1">
         {SITE.name} · {SITE.org}
       </p>
+      <figure className="mt-6 overflow-hidden rounded-2xl border border-line border-b-3 border-b-gold bg-card shadow-xs">
+        <img
+          src="/images/hero-building.jpg"
+          alt={`${SITE.name} ${SITE.location}`}
+          className="w-full h-52 sm:h-68 object-cover object-center"
+        />
+        <figcaption className="px-4 py-2.5 text-xs text-muted border-t border-line">
+          {SITE.location} · {SITE.org}
+        </figcaption>
+      </figure>
       <div className="grid sm:grid-cols-2 gap-3 mt-6">
         {rows.map(({ icon: Icon, label, value }) => (
           <div key={label} className="border border-line rounded-2xl bg-card p-5 flex items-start gap-3">

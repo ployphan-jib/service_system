@@ -11,15 +11,38 @@ export default function Home() {
   return (
     <div className="max-w-5xl mx-auto">
       {/* Hero */}
-      <section className="mb-8">
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gold-fg bg-gold-soft border border-gold/40 rounded-full px-3 py-1">
-          <FileText size={13} /> คู่มือบริการ · ปรับปรุงล่าสุด {SITE.updated}
-        </span>
-        <h1 className="text-3xl sm:text-4xl font-bold mt-4 leading-tight">{SITE.name}</h1>
-        <p className="text-lg text-muted mt-1">{SITE.org}</p>
-        <p className="mt-4 leading-relaxed">{SITE.description}</p>
+      <section className="mb-8 overflow-hidden rounded-3xl border border-line border-b-4 border-b-gold bg-card shadow-sm">
+        <div className="relative">
+          {/* แบนเนอร์สำหรับจอมือถือ */}
+          <img
+            src="/images/hero-building.jpg"
+            alt={`${SITE.name} ${SITE.org}`}
+            className="md:hidden w-full h-48 object-cover object-right"
+          />
+          {/* แบนเนอร์พื้นหลังสำหรับจอใหญ่ */}
+          <img
+            src="/images/hero-building.jpg"
+            alt=""
+            aria-hidden="true"
+            className="hidden md:block absolute inset-0 w-full h-full object-cover object-right"
+          />
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 via-50% to-transparent dark:from-[#0f243d]/95 dark:via-[#0f243d]/85 dark:via-50% dark:to-[#0f243d]/15"
+          />
+          <div className="relative z-10 p-6 sm:p-8 md:max-w-[58%] md:min-h-[260px] flex flex-col justify-center">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gold-fg bg-gold-soft border border-gold/40 rounded-full px-3 py-1">
+                <FileText size={13} /> คู่มือบริการ · ปรับปรุงล่าสุด {SITE.updated}
+              </span>
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-bold mt-4 leading-tight">{SITE.name}</h1>
+            <p className="text-lg text-muted mt-1">{SITE.org}</p>
+            <p className="mt-3 leading-relaxed text-sm sm:text-base">{SITE.description}</p>
+          </div>
+        </div>
         {topServices.length > 0 && (
-          <div className="mt-5 flex flex-wrap items-center gap-2">
+          <div className="border-t border-line bg-bg/60 px-6 py-4 sm:px-8 flex flex-wrap items-center gap-2">
             <span className="text-sm font-semibold text-muted mr-1">บริการที่ใช้บ่อย:</span>
             {topServices.map(({ meta }) => (
               <Link
